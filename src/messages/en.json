@@ -101,6 +101,8 @@
       "label": "Interactive 3D view of the Prognos machine",
       "help": "Drag to rotate, pinch or use the wheel to zoom. Select a point to learn more.",
       "loading": "Loading 3D view…",
+      "openMachine": "Open the machine",
+      "closeMachine": "Close the machine",
       "unsupported": "The 3D view is not available on this device. See the description of each area below.",
       "zonesTitle": "Machine areas",
       "close": "Close panel",

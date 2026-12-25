@@ -1,1 +1,1 @@
-Déposez ici mdm.glb pour remplacer la machine stylisée (voir README.md à la racine).
+mdm.glb : machine Prognos exportée de Blender et allégée (voir README.md à la racine).
