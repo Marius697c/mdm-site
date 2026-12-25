@@ -1,9 +1,10 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Box3, type Group, Vector3 } from "three";
+import { Box3, type Group, MathUtils, Vector3 } from "three";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox, useGLTF } from "@react-three/drei";
+import { EXPLODED_LIFT } from "@/lib/hotspots";
 
 export const MODEL_URL = "/models/mdm.glb";
 
@@ -306,10 +307,25 @@ export function StylizedMachine() {
   );
 }
 
-/** Modèle fourni par l'utilisateur, recadré à 10 unités de long et posé sur le sol. */
-export function GlbMachine() {
+/** Pièces mobiles du modèle Blender et leur déplacement (en mètres) en vue éclatée. */
+const EXPLODED_PARTS = [
+  { name: "Eclate_Plateau", axis: "y", offset: EXPLODED_LIFT / 10 },
+  { name: "Facade_Tiroir_Consommables", axis: "z", offset: 0.28 },
+  { name: "Facade_Tiroir_Dechets", axis: "z", offset: 0.28 },
+] as const;
+
+/** Modèle Blender, recadré à 10 unités de long et posé sur le sol. `exploded` soulève le plateau et ouvre les tiroirs. */
+export function GlbMachine({ exploded }: { exploded: boolean }) {
   const { scene } = useGLTF(MODEL_URL);
   const model = useMemo(() => scene.clone(true), [scene]);
+  const parts = useMemo(
+    () =>
+      EXPLODED_PARTS.flatMap(({ name, axis, offset }) => {
+        const node = model.getObjectByName(name);
+        return node ? [{ node, axis, closed: node.position[axis], offset }] : [];
+      }),
+    [model],
+  );
 
   useLayoutEffect(() => {
     model.scale.setScalar(1);
@@ -322,6 +338,12 @@ export function GlbMachine() {
     const center = fitted.getCenter(new Vector3());
     model.position.set(-center.x, -fitted.min.y, -center.z);
   }, [model]);
+
+  useFrame((_, delta) => {
+    for (const { node, axis, closed, offset } of parts) {
+      node.position[axis] = MathUtils.damp(node.position[axis], closed + (exploded ? offset : 0), 5, delta);
+    }
+  });
 
   return <primitive object={model} />;
 }

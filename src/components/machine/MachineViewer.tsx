@@ -1,14 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { HOTSPOTS, type HotspotId } from "@/lib/hotspots";
 import { MODEL_URL } from "./MachineModel";
 
 const MachineScene = dynamic(() => import("./MachineScene"), {
   ssr: false,
-  loading: () => <LoadingState />,
 });
 
 function LoadingState() {
@@ -33,7 +32,10 @@ export function MachineViewer() {
   const t = useTranslations("Machine");
   const [selected, setSelected] = useState<HotspotId | null>(null);
   const [webgl, setWebgl] = useState<boolean | null>(null);
-  const [useGlb, setUseGlb] = useState(false);
+  const [useGlb, setUseGlb] = useState<boolean | null>(null);
+  const [exploded, setExploded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const handleReady = useCallback(() => setReady(true), []);
   const markers = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -54,12 +56,18 @@ export function MachineViewer() {
           aria-label={t("viewer.label")}
           className="relative h-[420px] overflow-hidden rounded-3xl bg-gradient-to-b from-navy-800 to-navy-950 shadow-soft sm:h-[540px]"
         >
-          {webgl === null && <LoadingState />}
+          {webgl !== false && !ready && (
+            <div className="absolute inset-0">
+              <LoadingState />
+            </div>
+          )}
           {webgl === false && (
             <p className="flex h-full items-center justify-center p-8 text-center text-navy-100">{t("viewer.unsupported")}</p>
           )}
-          {webgl && <MachineScene useGlb={useGlb} markers={markers} />}
-          {webgl &&
+          {webgl && useGlb !== null && (
+            <MachineScene useGlb={useGlb} exploded={exploded} onReady={handleReady} markers={markers} />
+          )}
+          {ready &&
             HOTSPOTS.map((h, i) => (
               <button
                 key={h.id}
@@ -92,6 +100,16 @@ export function MachineViewer() {
                 </span>
               </button>
             ))}
+          {ready && useGlb && (
+            <button
+              type="button"
+              aria-pressed={exploded}
+              onClick={() => setExploded((v) => !v)}
+              className="absolute bottom-4 right-4 z-20 rounded-full border border-cyan-300 bg-navy-900/90 px-4 py-2 text-sm font-semibold text-cyan-300 shadow-lg transition-colors hover:bg-navy-800"
+            >
+              {t(exploded ? "viewer.closeMachine" : "viewer.openMachine")}
+            </button>
+          )}
         </div>
         <p className="mt-3 text-sm text-navy-700">{t("viewer.help")}</p>
       </div>

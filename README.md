@@ -37,8 +37,10 @@ Déposez `machine-1.jpg` à `machine-4.jpg` dans `public/images/` (ratio 4:3 con
 
 ## Remplacer le modèle 3D
 
-Déposez un fichier `public/models/mdm.glb` : il est chargé automatiquement à la place de la machine stylisée (redimensionné à 100 cm de long, posé au sol, longueur le long de l'axe X).
-Les points cliquables sont définis dans `src/lib/hotspots.ts` (1 unité = 10 cm, y = hauteur) : ajustez leurs `position` pour qu'ils tombent sur les bonnes zones de votre modèle. Les textes des fiches sont dans `Machine.hotspots`.
+La machine affichée est `public/models/mdm.glb`, exportée de Blender puis allégée (décor retiré, compression meshopt). Le modèle est redimensionné à 100 cm de long et posé au sol, longueur le long de l'axe X. Si le fichier est absent, une machine stylisée le remplace.
+
+Le bouton « Ouvrir la machine » déplace les objets `Eclate_Plateau`, `Facade_Tiroir_Consommables` et `Facade_Tiroir_Dechets` : gardez ces noms dans Blender, et exportez la machine fermée.
+Les points cliquables sont définis dans `src/lib/hotspots.ts` (1 unité = 10 cm, y = hauteur) : ajustez leurs `position` si les zones bougent. Les textes des fiches sont dans `Machine.hotspots`.
 
 ## Configurer Resend (formulaire de contact)
 
