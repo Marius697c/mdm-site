@@ -20,7 +20,7 @@ export default async function PharmaciesPage({ params }: { params: Promise<{ loc
 
   return (
     <>
-      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} text={t("hero.text")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} text={t("hero.text")} video={{ name: "pharmacies-mdiag", className: "object-[75%_50%]" }} />
       <Section id="benefits" eyebrow={t("benefits.eyebrow")} title={t("benefits.title")}>
         <CardGrid columns={4} items={t.raw("benefits.items") as Item[]} />
       </Section>

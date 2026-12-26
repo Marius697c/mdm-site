@@ -21,6 +21,8 @@
     "discoverMachine": "Discover the machine",
     "discoverApp": "Discover the app",
     "mockupCaption": "Illustrative mockup",
+    "playVideo": "Play video",
+    "pauseVideo": "Pause video",
     "placeholderImage": "Visual coming soon"
   },
   "Header": {
@@ -95,12 +97,16 @@
     "hero": {
       "eyebrow": "The machine",
       "title": "Prognos, up close.",
+      "view3d": "View the machine in 3D",
+      "videoCaption": "Illustration: laboratory centrifuge",
       "text": "Rotate the machine, zoom in, and tap the glowing points to discover each area."
     },
     "viewer": {
       "label": "Interactive 3D view of the Prognos machine",
       "help": "Drag to rotate, pinch or use the wheel to zoom. Select a point to learn more.",
       "loading": "Loading 3D view…",
+      "openMachine": "Open the machine",
+      "closeMachine": "Close the machine",
       "unsupported": "The 3D view is not available on this device. See the description of each area below.",
       "zonesTitle": "Machine areas",
       "close": "Close panel",
@@ -140,6 +146,7 @@
     "detects": {
       "eyebrow": "What Prognos detects",
       "title": "Four compartments, four technologies.",
+      "videoCaption": "Illustration: laboratory culture",
       "text": "Each type of test has its own slot on the machine, paired with a diagnostic technology.",
       "items": [
         { "title": "Blood analyses", "tag": "SPINCHIP · microfluidic immunoassay", "text": "A drop of blood on a disposable cartridge, analysed by centrifugal microfluidics in about 10 minutes." },
