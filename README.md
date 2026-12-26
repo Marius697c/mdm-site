@@ -35,6 +35,17 @@ Le français est servi sans préfixe (`/machine`), l'anglais sous `/en` (`/en/ma
 
 Déposez `machine-1.jpg` à `machine-4.jpg` dans `public/images/` (ratio 4:3 conseillé). Tant qu'un fichier est absent, un visuel de remplacement est affiché. Pour ajouter une image, ajoutez son texte alternatif dans `Machine.gallery.alts` (FR et EN).
 
+## Remplacer les vidéos
+
+Les vidéos sont dans `public/videos/`, chacune avec une image `.jpg` du même nom affichée pendant le chargement :
+
+- `accueil-sang` : fond de l'accueil ;
+- `machine-tubes` : ouverture de la page machine, avant la vue 3D ;
+- `test-culture` : présentation du test SPINCHIP ;
+- `pharmacies-mdiag` : ouverture de la page pharmacies.
+
+Elles viennent de [Pexels](https://www.pexels.com/fr-fr/license/), sont muettes et tournent en boucle. Pour en changer une, remplacez les deux fichiers en gardant leur nom (1600 px de large, moins de 1 Mo de préférence).
+
 ## Remplacer le modèle 3D
 
 La machine affichée est `public/models/mdm.glb`, exportée de Blender puis allégée (décor retiré, compression meshopt). Le modèle est redimensionné à 100 cm de long et posé au sol, longueur le long de l'axe X. Si le fichier est absent, une machine stylisée le remplace.

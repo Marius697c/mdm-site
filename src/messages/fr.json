@@ -21,6 +21,8 @@
     "discoverMachine": "Découvrir la machine",
     "discoverApp": "Découvrir l'application",
     "mockupCaption": "Maquette illustrative",
+    "playVideo": "Lancer la vidéo",
+    "pauseVideo": "Mettre la vidéo en pause",
     "placeholderImage": "Visuel à venir"
   },
   "Header": {
@@ -95,6 +97,8 @@
     "hero": {
       "eyebrow": "La machine",
       "title": "Prognos, vue de près.",
+      "view3d": "Voir la machine en 3D",
+      "videoCaption": "Illustration : centrifugeuse de laboratoire",
       "text": "Faites tourner la machine, zoomez, et touchez les points lumineux pour découvrir chaque zone."
     },
     "viewer": {
@@ -142,6 +146,7 @@
     "detects": {
       "eyebrow": "Ce que détecte Prognos",
       "title": "Quatre compartiments, quatre technologies.",
+      "videoCaption": "Illustration : culture en laboratoire",
       "text": "Chaque type de test dispose de son propre emplacement sur la machine, associé à une technologie de diagnostic.",
       "items": [
         { "title": "Analyses sanguines", "tag": "SPINCHIP · immunoessai microfluidique", "text": "Une goutte de sang sur cartouche jetable, analysée par microfluidique centrifuge en 10 minutes environ." },

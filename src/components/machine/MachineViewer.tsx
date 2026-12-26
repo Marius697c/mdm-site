@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { HOTSPOTS, type HotspotId } from "@/lib/hotspots";
+import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { MODEL_URL } from "./MachineModel";
 
 const MachineScene = dynamic(() => import("./MachineScene"), {
@@ -137,6 +138,11 @@ export function MachineViewer() {
                 )}
               </p>
               <p className="mt-3 leading-relaxed text-navy-700">{t(`hotspots.${selected}.text`)}</p>
+              {selected === "spinchip" && (
+                <div className="relative mt-4 aspect-video overflow-hidden rounded-xl">
+                  <BackgroundVideo name="test-culture" caption={t("detects.videoCaption")} className="object-[25%_50%]" />
+                </div>
+              )}
             </>
           ) : (
             <p className="text-navy-700">{t("viewer.placeholder")}</p>
