@@ -41,7 +41,7 @@ Les vidéos sont dans `public/videos/`, chacune avec une image `.jpg` du même n
 
 - `accueil-sang` : fond de l'accueil ;
 - `machine-tubes` : ouverture de la page machine, avant la vue 3D ;
-- `test-culture` : présentation du test SPINCHIP ;
+- `test-culture` : détection des bactéries ;
 - `pharmacies-mdiag` : ouverture de la page pharmacies.
 
 Elles viennent de [Pexels](https://www.pexels.com/fr-fr/license/), sont muettes et tournent en boucle. Pour en changer une, remplacez les deux fichiers en gardant leur nom (1600 px de large, moins de 1 Mo de préférence).
