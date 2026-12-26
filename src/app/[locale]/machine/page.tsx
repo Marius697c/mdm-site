@@ -19,7 +19,9 @@ export default async function MachinePage({ params }: { params: Promise<{ locale
   const t = await getTranslations("Machine");
   const tc = await getTranslations("Common");
   const alts = t.raw("gallery.alts") as string[];
-  const [blood, ...otherTests] = t.raw("detects.items") as Item[];
+  const tests = t.raw("detects.items") as Item[];
+  const otherTests = tests.slice(0, -1);
+  const bacteria = tests[tests.length - 1];
   const { length, width, height } = MACHINE_DIMENSIONS_CM;
   const specs = [
     [t("specs.length"), length],
@@ -32,17 +34,17 @@ export default async function MachinePage({ params }: { params: Promise<{ locale
       <MachineIntro />
 
       <Section id="detects" tone="soft" eyebrow={t("detects.eyebrow")} title={t("detects.title")} text={t("detects.text")}>
-        <article className="card mb-6 grid overflow-hidden border-t-4 border-t-cyan-400 !p-0 md:grid-cols-2">
+        <CardGrid items={otherTests} />
+        <article className="card mt-6 grid overflow-hidden border-t-4 border-t-cyan-400 !p-0 md:grid-cols-2">
           <div className="relative aspect-video md:aspect-auto md:min-h-[320px]">
             <BackgroundVideo name="test-culture" caption={t("detects.videoCaption")} className="object-[25%_50%]" />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-10">
-            {blood.tag && <p className="mb-2 text-sm font-semibold text-navy-500">{blood.tag}</p>}
-            <h3 className="text-2xl font-bold">{blood.title}</h3>
-            <p className="mt-2 text-lg leading-relaxed text-navy-700">{blood.text}</p>
+            {bacteria.tag && <p className="mb-2 text-sm font-semibold text-navy-500">{bacteria.tag}</p>}
+            <h3 className="text-2xl font-bold">{bacteria.title}</h3>
+            <p className="mt-2 text-lg leading-relaxed text-navy-700">{bacteria.text}</p>
           </div>
         </article>
-        <CardGrid items={otherTests} />
       </Section>
 
       <Section id="gallery" eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} text={t("gallery.text")}>

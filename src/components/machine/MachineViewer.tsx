@@ -138,7 +138,7 @@ export function MachineViewer() {
                 )}
               </p>
               <p className="mt-3 leading-relaxed text-navy-700">{t(`hotspots.${selected}.text`)}</p>
-              {selected === "spinchip" && (
+              {selected === "solution" && (
                 <div className="relative mt-4 aspect-video overflow-hidden rounded-xl">
                   <BackgroundVideo name="test-culture" caption={t("detects.videoCaption")} className="object-[25%_50%]" />
                 </div>
