@@ -1,10 +1,8 @@
 /**
  * Illustration vectorielle détaillée de la machine (proportions 100 × 60 × 40 cm),
- * en projection dimétrique, avec un repère numéroté par compartiment.
+ * en projection dimétrique.
  * Coordonnées en cm : x = longueur (0 → 100), z = profondeur (0 = arrière, 60 = façade), y = hauteur.
  */
-
-export type MachineZoneLabel = { title: string; tech: string; future?: boolean };
 
 const OX = 200;
 const OY = 178;
@@ -46,19 +44,7 @@ function Tube({ x, z, h, body, cap, w = 7 }: { x: number; z: number; h: number; 
   );
 }
 
-function Badge({ at, n }: { at: Pt; n: number }) {
-  return (
-    <g>
-      <circle cx={at[0]} cy={at[1]} r="13" fill="#3fd0e6" opacity="0.25" />
-      <circle cx={at[0]} cy={at[1]} r="9.5" fill="#050f26" stroke="#3fd0e6" strokeWidth="2" />
-      <text x={at[0]} y={at[1] + 4} textAnchor="middle" fontSize="11" fontWeight="800" fill="#7be4f2" fontFamily="sans-serif">
-        {n}
-      </text>
-    </g>
-  );
-}
-
-export function MachineIllustration({ alt, zones }: { alt: string; zones?: MachineZoneLabel[] }) {
+export function MachineIllustration({ alt }: { alt: string }) {
   // Écran incliné : bord bas en z = 30, bord haut recule en z = 10 et monte à y = 58.
   const screenBL = P(5, 41, 30);
   const screenBR = P(36, 41, 30);
@@ -70,7 +56,6 @@ export function MachineIllustration({ alt, zones }: { alt: string; zones?: Machi
   const quad = (u0: number, u1: number, v0: number, v1: number) => pts([S(u0, v0), S(u1, v0), S(u1, v1), S(u0, v1)]);
 
   const vials = ["#3fd0e6", "#7be4f2", "#f2b84b", "#e2435b"];
-  const badges: Pt[] = [S(0.5, 1.12), P(50, 46, 30), P(70.5, 52, 47), P(70.5, 46, 14), P(91, 52, 6)];
 
   return (
     <figure className="w-full">
@@ -204,27 +189,7 @@ export function MachineIllustration({ alt, zones }: { alt: string; zones?: Machi
             </g>
           )),
         )}
-
-        {zones && badges.map((at, i) => <Badge key={i} at={at} n={i + 1} />)}
       </svg>
-
-      {zones && (
-        <figcaption>
-          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
-            {zones.map((z, i) => (
-              <li key={z.title} className="flex items-start gap-3 rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-cyan-400 bg-navy-950 text-xs font-extrabold text-cyan-300">
-                  {i + 1}
-                </span>
-                <span className="text-sm leading-snug">
-                  <span className="block font-semibold text-white">{z.title}</span>
-                  <span className={z.future ? "text-amber-300" : "text-cyan-300"}>{z.tech}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </figcaption>
-      )}
     </figure>
   );
 }
