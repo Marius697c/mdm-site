@@ -5,8 +5,8 @@ import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { Section } from "@/components/ui/Section";
 import { Steps } from "@/components/ui/Steps";
 import { CardGrid } from "@/components/ui/CardGrid";
+import { PresentationVideo } from "@/components/ui/PresentationVideo";
 import { MachineIllustration } from "@/components/ui/MachineIllustration";
-import { PhoneMockup } from "@/components/mdiag/PhoneMockups";
 
 type Item = { title: string; text: string };
 
@@ -46,25 +46,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Steps items={t.raw("solution.steps") as Item[]} label={t("solution.stepLabel")} />
       </Section>
 
-      <Section id="preview" eyebrow={t("preview.eyebrow")} title={t("preview.title")}>
-        <div className="grid gap-8 md:grid-cols-2">
-          <article className="card flex flex-col">
-            <div className="mb-6 rounded-xl bg-gradient-to-br from-navy-800 to-navy-950 p-6">
-              <MachineIllustration alt="" />
-            </div>
-            <h3 className="text-2xl font-bold">{t("preview.machine.title")}</h3>
-            <p className="mt-2 flex-1 leading-relaxed text-navy-700">{t("preview.machine.text")}</p>
-            <Link href="/machine" className="btn-dark mt-6 self-start">{tc("discoverMachine")}</Link>
-          </article>
-          <article className="card flex flex-col">
-            <div className="mb-6 flex justify-center gap-4 rounded-xl bg-navy-50 p-6">
-              <PhoneMockup kind="results" />
-              <div className="hidden sm:block"><PhoneMockup kind="map" /></div>
-            </div>
-            <h3 className="text-2xl font-bold">{t("preview.app.title")}</h3>
-            <p className="mt-2 flex-1 leading-relaxed text-navy-700">{t("preview.app.text")}</p>
-            <Link href="/mdiag" className="btn-dark mt-6 self-start">{tc("discoverApp")}</Link>
-          </article>
+      <Section id="video" eyebrow={t("video.eyebrow")} title={t("video.title")}>
+        <PresentationVideo name={`presentation-${locale}`} label={t("video.label")} playLabel={tc("playVideo")} duration={t("video.duration")} />
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <Link href="/machine" className="btn-dark">{tc("discoverMachine")}</Link>
+          <Link href="/mdiag" className="btn-dark">{tc("discoverApp")}</Link>
         </div>
       </Section>
     </>

@@ -80,17 +80,11 @@
       ],
       "stepLabel": "Étape"
     },
-    "preview": {
-      "eyebrow": "Aperçu",
+    "video": {
+      "eyebrow": "Le projet en vidéo",
       "title": "Une machine, une application.",
-      "machine": {
-        "title": "La machine Prognos",
-        "text": "Une machine compacte, avec un écran tactile et des emplacements dédiés à chaque type de test. Explorez-la en 3D."
-      },
-      "app": {
-        "title": "L'application MDIAG",
-        "text": "Résultats, historique de santé, pharmacies équipées et ordonnances : tout le suivi du patient dans sa poche."
-      }
+      "label": "Vidéo de présentation du projet : la machine Prognos et l'application MDIAG, en musique, sans voix, avec des textes à l'écran.",
+      "duration": "56 s"
     }
   },
   "Machine": {

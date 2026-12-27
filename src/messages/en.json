@@ -80,17 +80,11 @@
       ],
       "stepLabel": "Step"
     },
-    "preview": {
-      "eyebrow": "Preview",
+    "video": {
+      "eyebrow": "The project on video",
       "title": "One machine, one app.",
-      "machine": {
-        "title": "The Prognos machine",
-        "text": "A compact machine with a touchscreen and dedicated slots for each type of test. Explore it in 3D."
-      },
-      "app": {
-        "title": "The MDIAG app",
-        "text": "Results, health history, equipped pharmacies and prescriptions: the patient's follow-up in their pocket."
-      }
+      "label": "Project presentation video: the Prognos machine and the MDIAG app, with music, no voice-over and on-screen text.",
+      "duration": "56 s"
     }
   },
   "Machine": {
